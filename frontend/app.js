@@ -104,7 +104,7 @@ const I18N = {
         resetDone: "تم تغيير كلمة المرور وتسجيل دخولك.", missingToken: "الرابط غير مكتمل. يرجى فتحه من البريد مرة أخرى.",
         verifyTitle: "تأكيد البريد الإلكتروني", verifying: "جاري تأكيد بريدك...", verified: "تم تأكيد بريدك الإلكتروني. شكراً!",
         continue: "متابعة",
-        verifyBanner: "يرجى تأكيد بريدك الإلكتروني عبر الرابط الذي أرسلناه إليك.", resend: "إعادة إرسال الرابط",
+        verifyBanner: "يرجى تأكيد بريدك الإلكتروني عبر الرابط الذي أرسلناه إليك.", resend: "إعادة إرسال الرابط", dismiss: "إغلاق",
         resent: "أرسلنا رابط تأكيد جديداً إلى بريدك.",
         welcomeTitle: (n) => n ? `أهلاً ${n}!` : "أهلاً بك!",
         welcomeLead: "حسابك جاهز. ابدأ بتحليل فكرتك الأولى، وسنساعدك قريباً في اختيار الباقة الأنسب لك.",
@@ -137,7 +137,7 @@ const I18N = {
         resetDone: "تم تغيير كلمة المرور وتسجيل دخولك.", missingToken: "الرابط غير مكتمل. يرجى فتحه من البريد مرة أخرى.",
         verifyTitle: "تأكيد البريد الإلكتروني", verifying: "جاري تأكيد بريدك...", verified: "تم تأكيد بريدك الإلكتروني. شكراً!",
         continue: "متابعة",
-        verifyBanner: "يرجى تأكيد بريدك الإلكتروني عبر الرابط الذي أرسلناه إليك.", resend: "إعادة إرسال الرابط",
+        verifyBanner: "يرجى تأكيد بريدك الإلكتروني عبر الرابط الذي أرسلناه إليك.", resend: "إعادة إرسال الرابط", dismiss: "إغلاق",
         resent: "أرسلنا رابط تأكيد جديداً إلى بريدك.",
         welcomeTitle: (n) => n ? `أهلاً ${n}!` : "أهلاً بك!",
         welcomeLead: "حسابك جاهز. ابدأ بتحليل فكرتك الأولى، وسنساعدك قريباً في اختيار الباقة الأنسب لك.",
@@ -215,7 +215,7 @@ const I18N = {
         resetDone: "Your password was changed and you're logged in.", missingToken: "This link is incomplete. Please open it from the email again.",
         verifyTitle: "Confirm your email", verifying: "Confirming your email...", verified: "Your email is confirmed. Thank you!",
         continue: "Continue",
-        verifyBanner: "Please confirm your email using the link we sent you.", resend: "Resend link",
+        verifyBanner: "Please confirm your email using the link we sent you.", resend: "Resend link", dismiss: "Dismiss",
         resent: "We sent a new confirmation link to your email.",
         welcomeTitle: (n) => n ? `Welcome, ${n}!` : "Welcome!",
         welcomeLead: "Your account is ready. Start with your first analysis; soon we'll also help you pick the plan that fits you best.",
@@ -246,7 +246,7 @@ const I18N = {
         resetDone: "Your password was changed and you're logged in.", missingToken: "This link is incomplete. Please open it from the email again.",
         verifyTitle: "Confirm your email", verifying: "Confirming your email...", verified: "Your email is confirmed. Thank you!",
         continue: "Continue",
-        verifyBanner: "Please confirm your email using the link we sent you.", resend: "Resend link",
+        verifyBanner: "Please confirm your email using the link we sent you.", resend: "Resend link", dismiss: "Dismiss",
         resent: "We sent a new confirmation link to your email.",
         welcomeTitle: (n) => n ? `Welcome, ${n}!` : "Welcome!",
         welcomeLead: "Your account is ready. Start with your first analysis; soon we'll also help you pick the plan that fits you best.",
@@ -804,7 +804,7 @@ function renderUserChrome() {
     renderNav();
     $("sidebar").hidden = !u;
     document.querySelector(".layout").classList.toggle("no-sidebar", !u);
-    $("verifyBanner").hidden = !u || u.email_verified;
+    $("verifyBanner").hidden = !u || u.email_verified || sessionStorage.getItem("verifyBannerDismissed") === "1";
     if (u) {
         $("userName").textContent = u.name || u.email;
         $("userName").title = u.email;
@@ -1016,6 +1016,11 @@ $("resendBtn").addEventListener("click", async () => {
         await api("/api/auth/verify/resend", { method: "POST" });
         showNotice(t("resent"));
     } catch (err) { showAlert(err.message); }
+});
+
+$("verifyBannerClose").addEventListener("click", () => {
+    sessionStorage.setItem("verifyBannerDismissed", "1");  // back on the next visit while still unconfirmed
+    $("verifyBanner").hidden = true;
 });
 
 window.addEventListener("hashchange", route);

@@ -175,6 +175,14 @@ textarea:focus, input:focus, select:focus { outline: none; border-color: var(--p
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; background: var(--t-bg); border: 1px solid var(--border);
 }
+.banner-actions { display: flex; align-items: center; gap: 8px; }
+.banner-close {
+    width: 30px; height: 30px; display: grid; place-items: center; padding: 0;
+    border: none; border-radius: 8px; background: transparent; color: var(--muted);
+    font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.banner-close:hover { background: var(--soft); color: var(--text); }
+.banner-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .user-menu { display: flex; align-items: center; gap: 8px; }
 .user-name { font-size: .85rem; color: var(--muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .layout.no-sidebar { grid-template-columns: 1fr; }

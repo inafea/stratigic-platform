@@ -60,7 +60,10 @@
 
         <div id="verifyBanner" class="banner no-print" hidden>
             <span data-i18n="verifyBanner">يرجى تأكيد بريدك الإلكتروني عبر الرابط الذي أرسلناه إليك.</span>
-            <button class="btn btn-secondary btn-sm" id="resendBtn" data-i18n="resend">إعادة إرسال الرابط</button>
+            <div class="banner-actions">
+                <button class="btn btn-secondary btn-sm" id="resendBtn" data-i18n="resend">إعادة إرسال الرابط</button>
+                <button type="button" class="banner-close" id="verifyBannerClose" data-i18n-aria="dismiss" data-i18n-title="dismiss" aria-label="إغلاق" title="إغلاق">&times;</button>
+            </div>
         </div>
 
         <!-- Account screens (login, register, forgot, reset, verify, welcome) are built by app.js -->
