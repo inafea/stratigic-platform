@@ -108,4 +108,4 @@ The target must be empty. The script creates the tables, copies every table in o
    (the service URL, used in email links and the Google redirect).
 3. Apply. Every push to the branch redeploys automatically.
 
-Emails are only written to the logs until `MAIL_BACKEND=smtp` and the `SMTP_*` settings are added.
+Emails are only written to the logs until `MAIL_BACKEND=smtp` and the `SMTP_*` settings are added .
